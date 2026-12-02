@@ -1,0 +1,414 @@
+﻿<Window x:Class="IIS.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="IIS - Independent Intelligence System"
+        Height="820"
+        Width="1440"
+        MinHeight="600"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="CanResize"
+        Background="{StaticResource Brush.IIS.Background}"
+        Foreground="{StaticResource Brush.IIS.Text.Primary}">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0"
+                            ResizeBorderThickness="6"
+                            GlassFrameThickness="0"
+                            UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border Background="{StaticResource Brush.IIS.Background}"
+            BorderBrush="{StaticResource Brush.IIS.Border}"
+            BorderThickness="1">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="42"/>
+                <RowDefinition Height="64"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="30"/>
+            </Grid.RowDefinitions>
+
+            <!-- REG-001: TITLE BAR -->
+            <Grid Grid.Row="0"
+                  Background="{StaticResource Brush.IIS.Surface}"
+                  MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="18,0,0,0">
+
+                    <Border x:Name="picIISLogo"
+                            Width="26"
+                            Height="26"
+                            CornerRadius="8"
+                            Background="{StaticResource Brush.IIS.Primary}"
+                            VerticalAlignment="Center">
+
+                        <TextBlock Text="I"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock x:Name="lblIISBrand"
+                               Text="IIS"
+                               Margin="10,0,0,0"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               Foreground="{StaticResource Brush.IIS.Text.Primary}"
+                               VerticalAlignment="Center"/>
+
+                    <TextBlock Text="Independent Intelligence System"
+                               Margin="10,1,0,0"
+                               FontSize="11"
+                               Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal">
+
+                    <Button x:Name="btnWindowMinimize"
+                            Style="{StaticResource IIS.Button.Icon}"
+                            Content="—"
+                            ToolTip="Minimize"
+                            Click="btnWindowMinimize_Click"/>
+
+                    <Button x:Name="btnWindowMaximize"
+                            Style="{StaticResource IIS.Button.Icon}"
+                            Content="□"
+                            ToolTip="Maximize / Restore"
+                            Click="btnWindowMaximize_Click"/>
+
+                    <Button x:Name="btnWindowClose"
+                            Style="{StaticResource IIS.Button.Icon}"
+                            Content="✕"
+                            ToolTip="Close"
+                            Click="btnWindowClose_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- REG-002: TOPBAR -->
+            <Grid Grid.Row="1"
+                  Background="{StaticResource Brush.IIS.Background}">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="btnSidebarToggle"
+                        Grid.Column="0"
+                        Style="{StaticResource IIS.Button.Icon}"
+                        Content="☰"
+                        Margin="12,0,8,0"
+                        ToolTip="Toggle Sidebar"
+                        Click="btnSidebarToggle_Click"/>
+
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center">
+
+                    <TextBlock x:Name="lblCurrentPage"
+                               Text="Home"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource Brush.IIS.Text.Primary}"
+                               VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            Margin="0,0,16,0">
+
+                    <TextBox x:Name="txtGlobalSearch"
+                             Width="270"
+                             Style="{StaticResource IIS.Input.Search}"
+                             VerticalContentAlignment="Center"
+                             ToolTip="Search IIS"
+                             Text=""/>
+
+                    <Button x:Name="btnQuickCreate"
+                            Style="{StaticResource IIS.Button.Secondary}"
+                            Content="+  Create"
+                            Margin="12,0,0,0"
+                            Click="PlaceholderButton_Click"/>
+
+                    <Button x:Name="btnNotifications"
+                            Style="{StaticResource IIS.Button.Icon}"
+                            Content="♧"
+                            Margin="8,0,0,0"
+                            ToolTip="Notifications"
+                            Click="PlaceholderButton_Click"/>
+
+                    <Button x:Name="btnProfileMenu"
+                            Style="{StaticResource IIS.Button.Icon}"
+                            Content="●"
+                            Margin="4,0,0,0"
+                            ToolTip="Profile"
+                            Click="PlaceholderButton_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- MAIN AREA -->
+            <Grid Grid.Row="2">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="SidebarColumn"
+                                      Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- REG-003: SIDEBAR -->
+                <Border Grid.Column="0"
+                        Background="{StaticResource Brush.IIS.Surface}"
+                        BorderBrush="{StaticResource Brush.IIS.Border}"
+                        BorderThickness="0,1,1,0">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <ScrollViewer Grid.Row="0"
+                                      VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled">
+
+                            <StackPanel Margin="12,18,12,12">
+
+                                <!-- MAIN GROUP -->
+                                <TextBlock x:Name="lblMainGroup"
+                                           Text="MAIN"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                                           Margin="10,0,0,10"/>
+
+                                <Button x:Name="navHome"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="⌂     Home"
+                                        Tag="Home"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navIntelligence"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="✧     Intelligence"
+                                        Tag="Intelligence"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navWorkspaces"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="▦     Workspaces"
+                                        Tag="Workspaces"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navAgents"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="◈     Agents"
+                                        Tag="Agents"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navMemory"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="▤     Memory"
+                                        Tag="Memory"
+                                        Click="NavigationButton_Click"/>
+
+                                <Separator x:Name="sepMainSystem"
+                                           Margin="8,14"
+                                           Background="{StaticResource Brush.IIS.Border}"/>
+
+                                <!-- SYSTEM GROUP -->
+                                <TextBlock x:Name="lblSystemGroup"
+                                           Text="SYSTEM"
+                                           FontSize="10"
+                                           FontWeight="Bold"
+                                           Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                                           Margin="10,0,0,10"/>
+
+                                <Button x:Name="navModels"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="◉     Models"
+                                        Tag="Models"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navTools"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="⚒     Tools"
+                                        Tag="Tools"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navDevices"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="▣     Devices"
+                                        Tag="Devices"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navOrganization"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="♙     Organization"
+                                        Tag="Organization"
+                                        Click="NavigationButton_Click"/>
+
+                                <Button x:Name="navSecurity"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="⬡     Security"
+                                        Tag="Security"
+                                        Click="NavigationButton_Click"/>
+
+                                <Separator x:Name="sepSystemSettings"
+                                           Margin="8,14"
+                                           Background="{StaticResource Brush.IIS.Border}"/>
+
+                                <!-- SETTINGS -->
+                                <Button x:Name="navSettings"
+                                        Style="{StaticResource IIS.Navigation.Item}"
+                                        Content="⚙     Settings"
+                                        Tag="Settings"
+                                        Click="NavigationButton_Click"/>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- SIDEBAR FOOTER -->
+                        <Border x:Name="pnlSidebarFooter"
+                                Grid.Row="1"
+                                BorderBrush="{StaticResource Brush.IIS.Border}"
+                                BorderThickness="0,1,0,0"
+                                Padding="14">
+
+                            <StackPanel x:Name="pnlSidebarFooterContent">
+
+                                <TextBlock x:Name="lblSidebarBrand"
+                                           Text="IIS"
+                                           FontWeight="SemiBold"
+                                           FontSize="12"/>
+
+                                <TextBlock x:Name="lblSidebarSlogan"
+                                           Text="Learn. Think. Build. Evolve."
+                                           FontSize="10"
+                                           Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- REG-004: WORKSPACE -->
+                <Grid x:Name="pnlWorkspace"
+                      Grid.Column="1"
+                      Background="{StaticResource Brush.IIS.Background}">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- PAGE HEADER -->
+                        <StackPanel x:Name="pnlPageHeader"
+                                    Grid.Row="0"
+                                    Margin="28,24,28,16">
+
+                            <TextBlock x:Name="lblPageTitle"
+                                       Text="Welcome to IIS"
+                                       Style="{StaticResource IIS.Text.PageTitle}"/>
+
+                            <TextBlock Text="Your Independent Intelligence System workspace."
+                                       Style="{StaticResource IIS.Text.Secondary}"
+                                       Margin="0,7,0,0"/>
+                        </StackPanel>
+
+                        <!-- PAGE CONTENT -->
+                        <Grid x:Name="pnlPageContent"
+                              Grid.Row="1"
+                              Margin="28,0,28,28">
+
+                            <Border Style="{StaticResource IIS.Card}"
+                                    VerticalAlignment="Top"
+                                    Padding="24">
+
+                                <StackPanel>
+                                    <TextBlock Text="IIS Application Shell"
+                                               Style="{StaticResource IIS.Text.SectionTitle}"/>
+
+                                    <TextBlock Text="The foundation of IIS is ready."
+                                               Style="{StaticResource IIS.Text.Body}"
+                                               Margin="0,12,0,0"/>
+
+                                    <TextBlock Text="Navigation, workspace and window controls are being established. Individual modules will be connected in later development steps."
+                                               Style="{StaticResource IIS.Text.Secondary}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- OVERLAY HOST -->
+                        <Grid x:Name="pnlOverlayHost"
+                              Grid.RowSpan="2"
+                              Panel.ZIndex="10"
+                              IsHitTestVisible="False"/>
+                    </Grid>
+                </Grid>
+            </Grid>
+
+            <!-- REG-005: STATUS BAR -->
+            <Border Grid.Row="3"
+                    Background="{StaticResource Brush.IIS.Surface}"
+                    BorderBrush="{StaticResource Brush.IIS.Border}"
+                    BorderThickness="0,1,0,0"
+                    Padding="14,0">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <Ellipse Width="7"
+                                 Height="7"
+                                 Fill="{StaticResource Brush.IIS.Success}"
+                                 VerticalAlignment="Center"/>
+
+                        <TextBlock Text="  IIS Shell Ready"
+                                   FontSize="10"
+                                   Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                                   VerticalAlignment="Center"/>
+
+                        <TextBlock Text="  |  Core services not initialized"
+                                   FontSize="10"
+                                   Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1"
+                               Text="Desktop • Local UI"
+                               FontSize="10"
+                               Foreground="{StaticResource Brush.IIS.Text.Secondary}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
